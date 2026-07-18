@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>caMperCare</title>
+    <!-- Importazione Font Awesome per le icone (Social + Info) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Importazione di un font moderno (Montserrat) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Reset e impostazioni base dello sfondo */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            /* Sfondo responsive usando bg.png */
+            background: url('bg.png') no-repeat center center fixed;
+            background-size: cover;
+            
+            /* Centraggio verticale e orizzontale di tutto il contenuto */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative; /* Serve per posizionare l'icona info in assoluto */
+        }
+
+        /* Container principale per Logo e Bottone */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1; 
+            gap: 40px;   
+        }
+
+        /* Stile del Logo */
+        .logo {
+            max-width: 300px;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.2)); 
+        }
+
+        /* Stile del pulsante "Vieni a trovarci" */
+        .btn-maps {
+            display: inline-block;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: #e67e22; 
+            text-decoration: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-maps:hover {
+            background-color: #d35400;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Sezione Icone Social in basso */
+        .social-container {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            font-size: 2.5rem; 
+            color: #ffffff;    
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icon.instagram:hover { color: #e1306c; transform: scale(1.15); }
+        .social-icon.facebook:hover { color: #1877f2; transform: scale(1.15); }
+        .social-icon.whatsapp:hover { color: #25d366; transform: scale(1.15); }
+
+        /* Pulsante Info in basso a sinistra */
+        .info-button {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            font-size: 1.8rem;
+            color: #ffffff;
+            cursor: pointer;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.3);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .info-button:hover {
+            opacity: 1;
+            transform: scale(1.1);
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        /* STILI DEL POPUP (MODALE) */
+        .modal {
+            display: none; /* Nascosto di base */
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6); /* Sfondo scuro semitrasparente */
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pulsante di chiusura (X) */
+        .close-button {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: #7f8c8d;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .close-button:hover {
+            color: #2c3e50;
+        }
+
+        /* Testi del Popup */
+        .modal-content h2 {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f1f2f6;
+            padding-bottom: 10px;
+        }
+
+        .modal-content h3 {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hours-list {
+            list-style: none;
+            line-height: 1.8;
+            color: #34495e;
+            font-size: 1rem;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .hours-list .day {
+            font-weight: 600;
+        }
+
+        /* Testo rosso per la domenica */
+        .closed-text {
+            color: #e74c3c;
+            font-weight: 700;
+        }
+
+        /* Adattamento per schermi molto piccoli */
+        @media (max-width: 480px) {
+            .info-button {
+                bottom: 15px;
+                left: 15px;
+                width: 40px;
+                height: 40px;
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Contenuto Centrale -->
+    <div class="main-content">
+        <img src="logo.png" alt="caMperCare Logo" class="logo">
+        
+        <a href="https://www.google.com/maps/place/Campercare+di+Marco+Contini/@39.9602288,8.6176624,17z/data=!3m1!4b1!4m6!3m5!1s0xbaf414309d04053:0x96c323bee50039b2!8m2!3d39.9602288!4d8.6176624!16s%2Fg%2F11ld969tk2?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D" 
+           target="_blank" 
+           class="btn-maps">
+            Vieni a trovarci
+        </a>
+    </div>
+
+    <!-- Barra Social Inferiore -->
+    <div class="social-container">
+        <a href="https://www.instagram.com/explore/locations/202434072956959/campercare-di-marco-contini/" target="_blank" class="social-icon instagram" title="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.facebook.com/p/Campercare-di-Marco-Contini-61555357632292/" target="_blank" class="social-icon facebook" title="Facebook">
+            <i class="fab fa-facebook"></i>
+        </a>
+        <a href="https://wa.me/3478054545" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <!-- Simbolo Informazioni in basso a sinistra -->
+    <div class="info-button" id="openModalBtn" title="Informazioni e Orari">
+        <i class="fas fa-info"></i>
+    </div>
+
+    <!-- Struttura della Finestra Popup (Modale) -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <span class="close-button" id="closeModalBtn">&times;</span>
+            <h2>caMperCare di Marco Contini</h2>
+            <h3>Orari</h3>
+            <ul class="hours-list">
+                <li>
+                    <span class="day">Lunedì - Venerdì:</span>
+                    <span>8:30 - 13:00 &nbsp;|&nbsp; 15:00 - 19:00</span>
+                </li>
+                <li>
+                    <span class="day">Sabato:</span>
+                    <span>8:30 - 13:00</span>
+                </li>
+                <li>
+                    <span class="day">Domenica:</span>
+                    <span class="closed-text">Chiuso</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Script JavaScript per far funzionare il popup -->
+    <script>
+        const modal = document.getElementById("infoModal");
+        const openBtn = document.getElementById("openModalBtn");
+        const closeBtn = document.getElementById("closeModalBtn");
+
+        // Mostra il popup al click del pulsante info
+        openBtn.onclick = function() {
+            modal.style.display = "flex";
+        }
+
+        // Chiude il popup al click sulla (X)
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Chiude il popup se l'utente clicca all'esterno della finestrella bianca
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
