@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>caMperCare</title>
-    <!-- Importazione Font Awesome per le icone (Social, Info, Frecce) -->
+    <!-- Importazione Font Awesome per le icone (Social, Telefono, Info, Frecce) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Importazione di un font moderno (Montserrat) -->
+    <!-- Importazione font Montserrat -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
@@ -25,17 +25,23 @@
         }
 
         body {
-            /* Sfondo responsive usando bg.png */
             background: url('bg.png') no-repeat center center fixed;
             background-size: cover;
-            
-            /* Centraggio verticale e orizzontale di tutto il contenuto */
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
             padding: 40px 20px;
             position: relative;
+            transition: filter 0.3s ease;
+        }
+
+        /* [PUNTO 3] Effetto Blur applicato al body quando un popup è aperto */
+        body.modal-open .main-content, 
+        body.modal-open .social-container, 
+        body.modal-open .info-button {
+            filter: blur(5px);
+            pointer-events: none; /* Impedisce i click sotto al popup */
         }
 
         /* Container principale per Logo e Bottoni */
@@ -45,7 +51,8 @@
             align-items: center;
             justify-content: center;
             flex-grow: 1; 
-            gap: 20px; /* Spazio ridotto per accogliere due bottoni comodamente */
+            gap: 20px; 
+            transition: filter 0.3s ease;
         }
 
         /* Stile del Logo */
@@ -55,10 +62,25 @@
             height: auto;
             object-fit: contain;
             filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.2)); 
-            margin-bottom: 20px;
+            margin-bottom: 10px;
         }
 
-        /* Stile comune dei pulsanti principali */
+        /* [PUNTO 6] Badge Orario dinamico (Aperto/Chiuso) */
+        .status-badge {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+            color: #ffffff;
+        }
+        .status-badge.aperto { background-color: #2ecc71; }
+        .status-badge.chiuso { background-color: #e74c3c; }
+
+        /* Stile dei pulsanti principali */
         .btn-main {
             display: inline-block;
             padding: 15px 35px;
@@ -78,40 +100,41 @@
             font-family: 'Montserrat', sans-serif;
         }
 
-        .btn-maps {
-            background-color: #e67e22; 
-        }
-
+        .btn-maps { background-color: #e67e22; }
         .btn-maps:hover {
             background-color: #d35400;
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
-        .btn-gallery {
-            background-color: #34495e;
-        }
-
+        .btn-gallery { background-color: #34495e; }
         .btn-gallery:hover {
             background-color: #2c3e50;
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
 
-        /* Sezione Icone Social in basso */
+        /* Sezione Icone Scorciatoie in basso (Social + Telefono) */
         .social-container {
             display: flex;
-            gap: 30px;
+            gap: 25px;
             margin-top: 20px;
+            transition: filter 0.3s ease;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 12px 25px;
+            border-radius: 40px;
+            backdrop-filter: blur(5px);
         }
 
         .social-icon {
-            font-size: 2.5rem; 
+            font-size: 2.2rem; 
             color: #ffffff;    
             transition: all 0.3s ease;
             text-decoration: none;
         }
 
+        /* [PUNTO 1] Hover specifico per il tasto chiamata e social */
+        .social-icon.phone:hover { color: #3498db; transform: scale(1.15); }
         .social-icon.instagram:hover { color: #e1306c; transform: scale(1.15); }
         .social-icon.facebook:hover { color: #1877f2; transform: scale(1.15); }
         .social-icon.whatsapp:hover { color: #25d366; transform: scale(1.15); }
@@ -121,28 +144,29 @@
             position: absolute;
             bottom: 25px;
             left: 25px;
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             color: #ffffff;
             cursor: pointer;
             opacity: 0.8;
             transition: all 0.3s ease;
-            background: rgba(0, 0, 0, 0.3);
-            width: 50px;
-            height: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            width: 45px;
+            height: 45px;
             display: flex;
             align-items: center;
             justify-content: center;
             border-radius: 50%;
             box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            transition: filter 0.3s ease, transform 0.3s ease, opacity 0.3s ease;
         }
 
         .info-button:hover {
             opacity: 1;
             transform: scale(1.1);
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.7);
         }
 
-        /* STILI COMUNI PER I POPUP (MODALI) */
+        /* POPUP MODALI */
         .modal {
             display: none; 
             position: fixed;
@@ -151,7 +175,7 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.85); /* Più scuro per risaltare le foto */
+            background-color: rgba(0, 0, 0, 0.8); 
             justify-content: center;
             align-items: center;
             padding: 20px;
@@ -167,12 +191,9 @@
             transition: color 0.2s;
             z-index: 1010;
         }
+        .close-button:hover { color: #e74c3c; }
 
-        .close-button:hover {
-            color: #e74c3c;
-        }
-
-        /* POPUP ORARI */
+        /* Contenuto Popup Orari */
         .modal-info-content {
             background-color: #ffffff;
             padding: 30px;
@@ -212,7 +233,6 @@
             justify-content: space-between;
             margin-bottom: 8px;
         }
-
         .hours-list .day { font-weight: 600; }
         .closed-text { color: #e74c3c; font-weight: 700; }
 
@@ -222,20 +242,19 @@
             top: 15px;
             right: 20px;
         }
-        .modal-info-content .close-button:hover { color: #2c3e50; }
-
 
         /* POPUP GALLERIA FOTO (SLIDER) */
         .gallery-container {
             position: relative;
             max-width: 800px;
             width: 100%;
-            height: 70vh;
+            height: 65vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             animation: fadeIn 0.3s ease;
+            touch-action: pan-y; /* Ottimizza il touch verticale lasciando libero quello orizzontale */
         }
 
         .slide-wrapper {
@@ -244,6 +263,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            overflow: hidden;
         }
 
         .mySlides {
@@ -255,11 +275,11 @@
         .mySlides img {
             width: 100%;
             height: 100%;
-            object-fit: contain; /* Mantiene le proporzioni delle foto senza tagliarle */
+            object-fit: contain; 
             border-radius: 8px;
         }
 
-        /* Frecce Avanti/Indietro */
+        /* Frecce di navigazione desktop */
         .prev, .next {
             cursor: pointer;
             position: absolute;
@@ -271,24 +291,21 @@
             font-size: 2rem;
             transition: 0.3s ease;
             user-select: none;
-            background-color: rgba(0, 0, 0, 0.3);
+            background-color: rgba(0, 0, 0, 0.4);
             border-radius: 50%;
-            width: 60px;
-            height: 60px;
+            width: 55px;
+            height: 55px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
-
         .prev { left: -70px; }
         .next { right: -70px; }
-
         .prev:hover, .next:hover {
             background-color: rgba(0, 0, 0, 0.8);
             color: #e67e22;
         }
 
-        /* Pallini indicatori in basso */
         .dot-container {
             text-align: center;
             margin-top: 15px;
@@ -296,18 +313,16 @@
 
         .dot {
             cursor: pointer;
-            height: 13px;
-            width: 13px;
+            height: 12px;
+            width: 12px;
             margin: 0 5px;
             background-color: #bbb;
             border-radius: 50%;
             display: inline-block;
-            transition: background-color 0.6s ease;
+            transition: background-color 0.3s ease;
         }
 
-        .active, .dot:hover {
-            background-color: #e67e22;
-        }
+        .active, .dot:hover { background-color: #e67e22; }
 
         @keyframes fadeIn {
             from { opacity: 0; }
@@ -322,15 +337,11 @@
         }
 
         @media (max-width: 480px) {
-            .info-button {
-                bottom: 15px;
-                left: 15px;
-                width: 40px;
-                height: 40px;
-                font-size: 1.4rem;
-            }
-            .btn-main { min-width: 200px; font-size: 1rem; }
-            .prev, .next { font-size: 1.5rem; width: 45px; height: 45px; }
+            .info-button { bottom: 15px; left: 15px; }
+            .social-container { gap: 20px; padding: 10px 20px; }
+            .social-icon { font-size: 1.9rem; }
+            .btn-main { min-width: 220px; font-size: 1rem; }
+            .prev, .next { display: none; } /* Su mobile si usano le dita per lo swipe */
         }
     </style>
 </head>
@@ -340,6 +351,9 @@
     <div class="main-content">
         <img src="logo.png" alt="caMperCare Logo" class="logo">
         
+        <!-- [PUNTO 6] Elemento Dinamico Aperto/Chiuso -->
+        <div id="statusBadge" class="status-badge">Verifica orario...</div>
+
         <!-- Bottone Maps -->
         <a href="https://www.google.com/maps/place/Campercare+di+Marco+Contini/@39.9602288,8.6176624,17z/data=!3m1!4b1!4m6!3m5!1s0xbaf414309d04053:0x96c323bee50039b2!8m2!3d39.9602288!4d8.6176624!16s%2Fg%2F11ld969tk2?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D" 
            target="_blank" 
@@ -353,20 +367,25 @@
         </button>
     </div>
 
-    <!-- Barra Social Inferiore -->
+    <!-- Barra Scorciatoie Inferiore -->
     <div class="social-container">
+        <!-- [PUNTO 1] Tasto Chiamata Telefonica -->
+        <a href="tel:3478054545" class="social-icon phone" title="Chiama Ora">
+            <i class="fas fa-phone"></i>
+        </a>
         <a href="https://www.instagram.com/explore/locations/202434072956959/campercare-di-marco-contini/" target="_blank" class="social-icon instagram" title="Instagram">
             <i class="fab fa-instagram"></i>
         </a>
         <a href="https://www.facebook.com/p/Campercare-di-Marco-Contini-61555357632292/" target="_blank" class="social-icon facebook" title="Facebook">
             <i class="fab fa-facebook"></i>
         </a>
-        <a href="https://wa.me/3478054545" target="_blank" class="social-icon whatsapp" title="WhatsApp">
+        <!-- [PUNTO 5] Link WhatsApp con messaggio precompilato -->
+        <a href="https://wa.me/3478054545?text=Ciao%20ti%20contatto%20per " target="_blank" class="social-icon whatsapp" title="WhatsApp">
             <i class="fab fa-whatsapp"></i>
         </a>
     </div>
 
-    <!-- Simbolo Informazioni in basso a sinistra -->
+    <!-- Simbolo Informazioni -->
     <div class="info-button" id="openInfoBtn" title="Informazioni e Orari">
         <i class="fas fa-info"></i>
     </div>
@@ -398,20 +417,20 @@
     <div class="modal" id="galleryModal">
         <span class="close-button" id="closeGalleryBtn">&times;</span>
         
-        <div class="gallery-container">
+        <div class="gallery-container" id="galleryContainer">
             <div class="slide-wrapper">
-                <!-- Le tue 4 foto -->
+                <!-- [PUNTO 9] Tag alt aggiornati con "caMperCare shop" -->
                 <div class="mySlides">
-                    <img src="photo1.png" alt="Foto 1">
+                    <img src="photo1.png" alt="caMperCare shop">
                 </div>
                 <div class="mySlides">
-                    <img src="photo2.png" alt="Foto 2">
+                    <img src="photo2.png" alt="caMperCare shop">
                 </div>
                 <div class="mySlides">
-                    <img src="photo3.png" alt="Foto 3">
+                    <img src="photo3.png" alt="caMperCare shop">
                 </div>
                 <div class="mySlides">
-                    <img src="photo4.png" alt="Foto 4">
+                    <img src="photo4.png" alt="caMperCare shop">
                 </div>
             </div>
 
@@ -429,34 +448,89 @@
         </div>
     </div>
 
-    <!-- GESTIONE JAVASCRIPT (Popup + Slider) -->
     <script>
-        // Elementi dei Popup
+        // Elementi DOM
         const infoModal = document.getElementById("infoModal");
         const galleryModal = document.getElementById("galleryModal");
-        
         const openInfoBtn = document.getElementById("openInfoBtn");
         const openGalleryBtn = document.getElementById("openGalleryBtn");
-        
         const closeInfoBtn = document.getElementById("closeInfoBtn");
         const closeGalleryBtn = document.getElementById("closeGalleryBtn");
+        const body = document.body;
 
-        // Gestione apertura/chiusura popup Orari
-        openInfoBtn.onclick = () => infoModal.style.display = "flex";
-        closeInfoBtn.onclick = () => infoModal.style.display = "none";
+        // Gestione apertura Orari + [PUNTO 3] Blur attacco
+        openInfoBtn.onclick = () => {
+            infoModal.style.display = "flex";
+            body.classList.add("modal-open");
+        };
+        closeInfoBtn.onclick = () => {
+            infoModal.style.display = "none";
+            body.classList.remove("modal-open");
+        };
 
-        // Gestione apertura/chiusura popup Galleria
+        // Gestione apertura Galleria + [PUNTO 3] Blur attacco
         openGalleryBtn.onclick = () => {
             galleryModal.style.display = "flex";
-            showSlides(slideIndex); // Inizializza lo slider quando viene aperto
-        }
-        closeGalleryBtn.onclick = () => galleryModal.style.display = "none";
+            body.classList.add("modal-open");
+            showSlides(slideIndex);
+        };
+        closeGalleryBtn.onclick = () => {
+            galleryModal.style.display = "none";
+            body.classList.remove("modal-open");
+        };
 
-        // Chiude i popup se si clicca fuori dal contenuto
+        // Chiusura al click esterno
         window.onclick = function(event) {
-            if (event.target == infoModal) infoModal.style.display = "none";
-            if (event.target == galleryModal) galleryModal.style.display = "none";
+            if (event.target == infoModal) {
+                infoModal.style.display = "none";
+                body.classList.remove("modal-open");
+            }
+            if (event.target == galleryModal) {
+                galleryModal.style.display = "none";
+                body.classList.remove("modal-open");
+            }
+        };
+
+        // [PUNTO 6] LOGICA CALCOLO STATO APERTO/CHIUSO DINAMICO
+        function checkBusinessStatus() {
+            const now = new Date();
+            const day = now.getDay(); // 0 = Domenica, 1 = Lunedì, ..., 6 = Sabato
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const currentTime = hours * 60 + minutes; // Tempo convertito tutto in minuti
+
+            const badge = document.getElementById("statusBadge");
+
+            // Conversione orari in minuti dall'inizio della giornata
+            const morningOpen = 8 * 60 + 30;  // 08:30
+            const morningClose = 13 * 60;     // 13:00
+            const afternoonOpen = 15 * 60;    // 15:00
+            const afternoonClose = 19 * 60;   // 19:00
+
+            let isOpen = false;
+
+            if (day >= 1 && day <= 5) { // Lunedì - Venerdì
+                if ((currentTime >= morningOpen && currentTime < morningClose) || 
+                    (currentTime >= afternoonOpen && currentTime < afternoonClose)) {
+                    isOpen = true;
+                }
+            } else if (day === 6) { // Sabato
+                if (currentTime >= morningOpen && currentTime < morningClose) {
+                    isOpen = true;
+                }
+            } // Domenica (day === 0) rimane sempre chiuso
+
+            if (isOpen) {
+                badge.innerText = "Aperto Ora";
+                badge.className = "status-badge aperto";
+            } else {
+                badge.innerText = "Chiuso Ora";
+                badge.className = "status-badge chiuso";
+            }
         }
+        // Avvia il controllo subito all'ingresso del sito
+        checkBusinessStatus();
+
 
         // LOGICA DELLO SLIDER FOTO
         let slideIndex = 1;
@@ -486,6 +560,45 @@
             
             slides[slideIndex-1].style.display = "block";
             dots[slideIndex-1].className += " active";
+        }
+
+        // [PUNTO 10] NAVIGAZIONE TASTIERA (PC)
+        document.addEventListener("keydown", function(event) {
+            if (galleryModal.style.display === "flex") {
+                if (event.key === "ArrowLeft") {
+                    plusSlides(-1);
+                } else if (event.key === "ArrowRight") {
+                    plusSlides(1);
+                } else if (event.key === "Escape") { // Chiude con il tasto ESC
+                    galleryModal.style.display = "none";
+                    body.classList.remove("modal-open");
+                }
+            }
+        });
+
+        // [PUNTO 10] NAVIGAZIONE TOUCH (SWIPE SU CELLULARE)
+        const galleryContainer = document.getElementById("galleryContainer");
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        galleryContainer.addEventListener("touchstart", function(event) {
+            touchStartX = event.changedTouches[0].screenX;
+        }, { passive: true });
+
+        galleryContainer.addEventListener("touchend", function(event) {
+            touchEndX = event.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50; // Distanza minima del movimento del dito in pixel
+            if (touchStartX - touchEndX > swipeThreshold) {
+                // Swipe verso sinistra -> Foto Successiva
+                plusSlides(1);
+            } else if (touchEndX - touchStartX > swipeThreshold) {
+                // Swipe verso destra -> Foto Precedente
+                plusSlides(-1);
+            }
         }
     </script>
 
