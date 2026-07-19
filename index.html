@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>caMperCare</title>
-    <!-- Importazione Font Awesome per le icone (Social + Info) -->
+    <!-- Importazione Font Awesome per le icone (Social, Info, Frecce) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Importazione di un font moderno (Montserrat) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,17 +35,17 @@
             justify-content: space-between;
             align-items: center;
             padding: 40px 20px;
-            position: relative; /* Serve per posizionare l'icona info in assoluto */
+            position: relative;
         }
 
-        /* Container principale per Logo e Bottone */
+        /* Container principale per Logo e Bottoni */
         .main-content {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             flex-grow: 1; 
-            gap: 40px;   
+            gap: 20px; /* Spazio ridotto per accogliere due bottoni comodamente */
         }
 
         /* Stile del Logo */
@@ -55,26 +55,45 @@
             height: auto;
             object-fit: contain;
             filter: drop-shadow(0px 4px 8px rgba(0,0,0,0.2)); 
+            margin-bottom: 20px;
         }
 
-        /* Stile del pulsante "Vieni a trovarci" */
-        .btn-maps {
+        /* Stile comune dei pulsanti principali */
+        .btn-main {
             display: inline-block;
             padding: 15px 35px;
             font-size: 1.1rem;
             font-weight: 700;
             color: #ffffff;
-            background-color: #e67e22; 
             text-decoration: none;
             border-radius: 50px;
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            min-width: 250px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-maps {
+            background-color: #e67e22; 
         }
 
         .btn-maps:hover {
             background-color: #d35400;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .btn-gallery {
+            background-color: #34495e;
+        }
+
+        .btn-gallery:hover {
+            background-color: #2c3e50;
             transform: translateY(-3px);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
         }
@@ -123,22 +142,38 @@
             background: rgba(0, 0, 0, 0.5);
         }
 
-        /* STILI DEL POPUP (MODALE) */
+        /* STILI COMUNI PER I POPUP (MODALI) */
         .modal {
-            display: none; /* Nascosto di base */
+            display: none; 
             position: fixed;
             z-index: 1000;
             left: 0;
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.6); /* Sfondo scuro semitrasparente */
+            background-color: rgba(0, 0, 0, 0.85); /* Più scuro per risaltare le foto */
             justify-content: center;
             align-items: center;
             padding: 20px;
         }
 
-        .modal-content {
+        .close-button {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            color: #ffffff;
+            cursor: pointer;
+            transition: color 0.2s;
+            z-index: 1010;
+        }
+
+        .close-button:hover {
+            color: #e74c3c;
+        }
+
+        /* POPUP ORARI */
+        .modal-info-content {
             background-color: #ffffff;
             padding: 30px;
             border-radius: 15px;
@@ -149,28 +184,7 @@
             animation: fadeIn 0.3s ease;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Pulsante di chiusura (X) */
-        .close-button {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.5rem;
-            color: #7f8c8d;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .close-button:hover {
-            color: #2c3e50;
-        }
-
-        /* Testi del Popup */
-        .modal-content h2 {
+        .modal-info-content h2 {
             font-size: 1.3rem;
             color: #2c3e50;
             margin-bottom: 20px;
@@ -178,7 +192,7 @@
             padding-bottom: 10px;
         }
 
-        .modal-content h3 {
+        .modal-info-content h3 {
             font-size: 1.1rem;
             color: #7f8c8d;
             margin-bottom: 10px;
@@ -199,17 +213,114 @@
             margin-bottom: 8px;
         }
 
-        .hours-list .day {
-            font-weight: 600;
+        .hours-list .day { font-weight: 600; }
+        .closed-text { color: #e74c3c; font-weight: 700; }
+
+        .modal-info-content .close-button {
+            color: #7f8c8d;
+            font-size: 1.5rem;
+            top: 15px;
+            right: 20px;
+        }
+        .modal-info-content .close-button:hover { color: #2c3e50; }
+
+
+        /* POPUP GALLERIA FOTO (SLIDER) */
+        .gallery-container {
+            position: relative;
+            max-width: 800px;
+            width: 100%;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
         }
 
-        /* Testo rosso per la domenica */
-        .closed-text {
-            color: #e74c3c;
-            font-weight: 700;
+        .slide-wrapper {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        /* Adattamento per schermi molto piccoli */
+        .mySlides {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .mySlides img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Mantiene le proporzioni delle foto senza tagliarle */
+            border-radius: 8px;
+        }
+
+        /* Frecce Avanti/Indietro */
+        .prev, .next {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 2rem;
+            transition: 0.3s ease;
+            user-select: none;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prev { left: -70px; }
+        .next { right: -70px; }
+
+        .prev:hover, .next:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+            color: #e67e22;
+        }
+
+        /* Pallini indicatori in basso */
+        .dot-container {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 13px;
+            width: 13px;
+            margin: 0 5px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .active, .dot:hover {
+            background-color: #e67e22;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Responsive */
+        @media (max-width: 960px) {
+            .prev { left: 10px; }
+            .next { right: 10px; }
+            .gallery-container { height: 55vh; }
+        }
+
         @media (max-width: 480px) {
             .info-button {
                 bottom: 15px;
@@ -218,6 +329,8 @@
                 height: 40px;
                 font-size: 1.4rem;
             }
+            .btn-main { min-width: 200px; font-size: 1rem; }
+            .prev, .next { font-size: 1.5rem; width: 45px; height: 45px; }
         }
     </style>
 </head>
@@ -227,11 +340,17 @@
     <div class="main-content">
         <img src="logo.png" alt="caMperCare Logo" class="logo">
         
+        <!-- Bottone Maps -->
         <a href="https://www.google.com/maps/place/Campercare+di+Marco+Contini/@39.9602288,8.6176624,17z/data=!3m1!4b1!4m6!3m5!1s0xbaf414309d04053:0x96c323bee50039b2!8m2!3d39.9602288!4d8.6176624!16s%2Fg%2F11ld969tk2?entry=ttu&g_ep=EgoyMDI2MDcxNS4wIKXMDSoASAFQAw%3D%3D" 
            target="_blank" 
-           class="btn-maps">
+           class="btn-main btn-maps">
             Vieni a trovarci
         </a>
+
+        <!-- Bottone Galleria -->
+        <button class="btn-main btn-gallery" id="openGalleryBtn">
+            Galleria Foto
+        </button>
     </div>
 
     <!-- Barra Social Inferiore -->
@@ -248,14 +367,14 @@
     </div>
 
     <!-- Simbolo Informazioni in basso a sinistra -->
-    <div class="info-button" id="openModalBtn" title="Informazioni e Orari">
+    <div class="info-button" id="openInfoBtn" title="Informazioni e Orari">
         <i class="fas fa-info"></i>
     </div>
 
-    <!-- Struttura della Finestra Popup (Modale) -->
+    <!-- POPUP ORARI -->
     <div class="modal" id="infoModal">
-        <div class="modal-content">
-            <span class="close-button" id="closeModalBtn">&times;</span>
+        <div class="modal-info-content">
+            <span class="close-button" id="closeInfoBtn">&times;</span>
             <h2>caMperCare di Marco Contini</h2>
             <h3>Orari</h3>
             <ul class="hours-list">
@@ -275,27 +394,98 @@
         </div>
     </div>
 
-    <!-- Script JavaScript per far funzionare il popup -->
+    <!-- POPUP GALLERIA FOTO -->
+    <div class="modal" id="galleryModal">
+        <span class="close-button" id="closeGalleryBtn">&times;</span>
+        
+        <div class="gallery-container">
+            <div class="slide-wrapper">
+                <!-- Le tue 4 foto -->
+                <div class="mySlides">
+                    <img src="photo1.png" alt="Foto 1">
+                </div>
+                <div class="mySlides">
+                    <img src="photo2.png" alt="Foto 2">
+                </div>
+                <div class="mySlides">
+                    <img src="photo3.png" alt="Foto 3">
+                </div>
+                <div class="mySlides">
+                    <img src="photo4.png" alt="Foto 4">
+                </div>
+            </div>
+
+            <!-- Frecce di navigazione -->
+            <a class="prev" onclick="plusSlides(-1)"><i class="fas fa-chevron-left"></i></a>
+            <a class="next" onclick="plusSlides(1)"><i class="fas fa-chevron-right"></i></a>
+
+            <!-- Pallini indicatori -->
+            <div class="dot-container">
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- GESTIONE JAVASCRIPT (Popup + Slider) -->
     <script>
-        const modal = document.getElementById("infoModal");
-        const openBtn = document.getElementById("openModalBtn");
-        const closeBtn = document.getElementById("closeModalBtn");
+        // Elementi dei Popup
+        const infoModal = document.getElementById("infoModal");
+        const galleryModal = document.getElementById("galleryModal");
+        
+        const openInfoBtn = document.getElementById("openInfoBtn");
+        const openGalleryBtn = document.getElementById("openGalleryBtn");
+        
+        const closeInfoBtn = document.getElementById("closeInfoBtn");
+        const closeGalleryBtn = document.getElementById("closeGalleryBtn");
 
-        // Mostra il popup al click del pulsante info
-        openBtn.onclick = function() {
-            modal.style.display = "flex";
+        // Gestione apertura/chiusura popup Orari
+        openInfoBtn.onclick = () => infoModal.style.display = "flex";
+        closeInfoBtn.onclick = () => infoModal.style.display = "none";
+
+        // Gestione apertura/chiusura popup Galleria
+        openGalleryBtn.onclick = () => {
+            galleryModal.style.display = "flex";
+            showSlides(slideIndex); // Inizializza lo slider quando viene aperto
         }
+        closeGalleryBtn.onclick = () => galleryModal.style.display = "none";
 
-        // Chiude il popup al click sulla (X)
-        closeBtn.onclick = function() {
-            modal.style.display = "none";
-        }
-
-        // Chiude il popup se l'utente clicca all'esterno della finestrella bianca
+        // Chiude i popup se si clicca fuori dal contenuto
         window.onclick = function(event) {
-            if (event.target == modal) {
-                modal.style.display = "none";
+            if (event.target == infoModal) infoModal.style.display = "none";
+            if (event.target == galleryModal) galleryModal.style.display = "none";
+        }
+
+        // LOGICA DELLO SLIDER FOTO
+        let slideIndex = 1;
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function currentSlide(n) {
+            showSlides(slideIndex = n);
+        }
+
+        function showSlides(n) {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            let dots = document.getElementsByClassName("dot");
+            
+            if (n > slides.length) { slideIndex = 1 }
+            if (n < 1) { slideIndex = slides.length }
+            
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
             }
+            for (i = 0; i < dots.length; i++) {
+                dots[i].className = dots[i].className.replace(" active", "");
+            }
+            
+            slides[slideIndex-1].style.display = "block";
+            dots[slideIndex-1].className += " active";
         }
     </script>
 
